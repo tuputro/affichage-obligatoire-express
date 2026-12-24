@@ -84,11 +84,12 @@
   const contacts = s => { const i = s.insp || {}, m = s.med || {}, c = s.cse || {}; const o = [['Médecin du travail', joint([m.nom, m.service, m.adresse]), m.tel], ['Inspection du travail', joint([i.nom, i.service, i.adresse]), i.tel], ['Défenseur des droits', 'Libre réponse 71120, 75342 Paris cedex 07', '09 69 39 00 00']]; if (R.cseSeuil(s) && c.etat === 'elu') o.push(['Référent harcèlement du CSE', c.ref, c.reftel]); if (D(c.ref2)) o.push(['Référent de l’entreprise', c.ref2, c.ref2tel]); return o; };
 
   /* articles de loi en colonnes ; renvoie la clé et la ligne où reprendre si ça ne tient pas */
+  const memo = {}; // taille trouvée une fois pour toutes : l'aperçu se redessine à chaque frappe
   function colonnes(d, cles, x, y, w, h, n, max, min, o = {}) {
     const g = 18, cw = (w - g * (n - 1)) / n; let z = max, items;
     const pose = (z, dry) => { let c = 0, yy = y; const lh = z * 1.36; for (const k of cles) { const T = nomArt(k); if (yy + lh * 3.2 > y + h) { c++; yy = y; } if (c >= n) return false; if (!dry) { d.str(T, x + c * (cw + g), yy + z * .9, { size: z, bold: true, color: o.color || C.encre }); } yy += lh * 1.12;
       for (const p of LO[k]) { const ls = d.wrapLines(insec(p), z, cw); for (const l of ls) { if (yy + lh > y + h + .5) { c++; yy = y; if (c >= n) return false; } if (!dry) d.str(l, x + c * (cw + g), yy + z * .9, { size: z, color: C.noir }); yy += lh; } yy += z * .22; } yy += z * .75; } return true; };
-    while (z > min && !pose(z, true)) z -= .1; const ok = pose(z, true); pose(z, false); return ok;
+    const cle = [cles.join(), w, h, n, max, min].join('|'); if (memo[cle]) z = memo[cle]; else { while (z > min && !pose(z, true)) z -= .1; memo[cle] = z; } const ok = pose(z, true); pose(z, false); return ok;
   }
   /* même découpe que kit/pdf.js */
   Doc.prototype.wrapLines = function (t, size, w) { const out = []; for (const para of Doc.clean(t).split('\n')) { let line = ''; for (const word of para.split(' ')) { const e = line ? line + ' ' + word : word; if (this.textWidth(e, size) > w && line) { out.push(line); line = word; } else line = e; } out.push(line); } return out; };

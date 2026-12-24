@@ -81,7 +81,7 @@
     { id: 'vestiaire', nom: 'Règles d’hygiène du chantier', mode: 'mur', fournir: false, si: s => s.metier === 'btp', quoi: 'Les obligations du chapitre « bâtiment et génie civil » du code du travail.', ou: 'Dans le vestiaire du chantier', maj: 'Si le code change', base: 'R. 4534-153', url: CT('R4534-153'), amende: RIEN, pq: () => 'Sur vos chantiers équipés d’un vestiaire. Le texte complet (R. 4534-1 et suivants) se lit gratuitement en ligne.' },
     { id: 'panneaucse', nom: 'Emplacement réservé au CSE et aux syndicats', mode: 'mur', fournir: false, si: s => cseSeuil(s) && (s.cse || {}).etat === 'elu', quoi: 'Un espace vide, laissé aux élus. Ce n’est pas une affiche.', ou: 'Séparé de votre propre panneau', maj: 'Pas d’échéance', base: 'L. 2315-15 et L. 2142-3', url: CT('L2142-3'), amende: RIEN, pq: () => 'Vos élus doivent pouvoir afficher leurs propres informations.' },
     { id: 'index', nom: 'Index de l’égalité femmes-hommes', mode: 'moyen', fournir: false, si: s => s.eff === 'x4', quoi: 'Le résultat de l’année, sur votre site ou par tout moyen.', ou: 'Site internet, sinon tout moyen', maj: 'Chaque année', base: 'D. 1142-4', url: CT('D1142-4'), amende: RIEN, pq: () => 'Vous avez 50 salariés ou plus.' },
-    { id: 'jeunes', nom: 'Moins de 18 ans : les limites', mode: 'conseil', si: s => !!s.mineurs, quoi: 'Durée du travail, pauses, nuit, repos des jeunes.', ou: 'Bureau du responsable d’équipe', maj: 'Pas d’échéance', base: 'L. 3162-1 à L. 3164-2', url: CT('L3162-1'), amende: RIEN, pq: () => 'Vous employez des jeunes. Aucun texte n’impose cette affiche : c’est un aide-mémoire pour les encadrants.' }
+    { id: 'jeunes', nom: 'Moins de 18 ans : les limites', mode: 'conseil', si: s => !!s.mineurs, quoi: 'Durée du travail, pauses, nuit, repos des jeunes.', ou: 'Bureau du responsable d’équipe', maj: 'Pas d’échéance', base: s => L(s).alcool === 'place' ? 'L. 3162-1 à L. 3164-2, L. 4153-6' : 'L. 3162-1 à L. 3164-2', url: CT('L3162-1'), amende: RIEN, pq: () => 'Vous employez des jeunes. Aucun texte n’impose cette affiche : c’est un aide-mémoire pour les encadrants.' }
   ];
 
   const MODES = {
@@ -117,7 +117,7 @@
     sec: { centre: 'Centre de secours de Tarbes (adresse fictive)', sst: 'Inès Lacaze (cuisine), Hugo Bernadet (salle)', trousse: 'Passe-plat de la cuisine', defib: 'Entrée de la mairie, place du Lavoir', poison: 'Toulouse' },
     feu: { mat: 'Extincteurs : cuisine, salle, réserve. Couverture anti-feu : cuisine.', matqui: 'Inès Lacaze, Tom Arrouy', evac: 'Hugo Bernadet (salle et étage), Lucie Peyrade (cuisine)', alarme: 'Bouton rouge près du bar', appel: 'Salomé Cazaux, à défaut toute personne présente', rdv: 'Devant la fontaine, place du Lavoir', handicap: 'Palier du premier étage : une personne attend avec l’équipe d’évacuation', coupure: 'Gaz : vanne derrière le piano. Électricité : tableau du couloir.' },
     conv: { idcc: '1979', titre: 'Convention collective nationale des hôtels, cafés, restaurants (HCR)', autres: '', lieu: 'Bureau de la direction', quand: 'Pendant le temps de travail, sur demande' },
-    conges: { debut: '2027-05-01', fin: '2027-10-31', annonce: '2027-02-26', criteres: ['famille', 'anciennete', 'autre'] },
+    conges: { debut: '2027-05-01', fin: '2027-10-31', criteres: ['famille', 'anciennete', 'autre'] },
     doc: { lieu: 'Bureau de la direction, classeur vert', qui: 'Camille Destrade', quand: 'Du mardi au samedi, de 10 h à 11 h' },
     mineurs: true, ri: false, part: false, style: { mode: 'couleur' }
   });

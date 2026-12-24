@@ -6,7 +6,11 @@ export const logo = '<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M3 6h2
 export const feuille = (src, alt, o = {}) => `<figure class="feuille vent${o.c ? ' ' + o.c : ''}"${o.r ? ` style="--r:${o.r}deg"` : ''} data-reveal="${o.rev || 'epingle'}"${o.d ? ` data-delay="${o.d}"` : ''}>${pin}<img src="assets/img/${src}" alt="${alt}" width="${o.w || 595}" height="${o.h || 842}"${o.now ? '' : ' loading="lazy"'} decoding="async"></figure>`;
 const NAV = [['exemple.html', 'Exemple'], ['outils.html', 'Outils gratuits'], ['guides.html', 'Guides'], ['index.html#prix', 'Prix'], ['aide.html', 'Aide']];
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-export function page(p) {
+/* espaces insécables devant la ponctuation double, dans les guillemets et les montants */
+const insec = t => t.replace(/>([^<]+)/g, (_, x) => '>' + x.replace(/ ([?!:;»€])/g, '&nbsp;$1').replace(/« /g, '«&nbsp;').replace(/\b([LRD])\. (?=\d)/g, '$1.&nbsp;').replace(/\b(articles?) (?=[LRD]\.|\d)/g, '$1&nbsp;').replace(/(\d) (h|ans|mois|jours|m²)\b/g, '$1&nbsp;$2').replace(/(\d) (\d{3})(?!\d)/g, '$1&nbsp;$2'));
+export function page(p) { return insec2(brut(p)); }
+const insec2 = s => { const i = s.indexOf('<body'); const j = s.lastIndexOf('</footer>'); return s.slice(0, i) + insec(s.slice(i, j)) + s.slice(j); };
+function brut(p) {
   const sc = ['config.js', ...(p.moteur || p.pdf ? ['kit/pdf.js'] : []), 'kit/kit.js', 'assets/site.js', ...(p.moteur ? ['glyphes', 'lois', 'conventions', ...(p.annuaire ? ['annuaire'] : []), ...(p.tabac ? ['tabac'] : []), 'regles', 'affiches', 'fiches', 'documents'].map(x => `assets/${x}.js`) : []), ...(p.js || [])];
   const ld = p.ld ? [].concat(p.ld).map(x => `\n<script type="application/ld+json">${JSON.stringify(x)}</script>`).join('') : '';
   return `<!doctype html>
