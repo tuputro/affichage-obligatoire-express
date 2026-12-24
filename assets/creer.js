@@ -91,9 +91,7 @@
   /* ---------- montage ---------- */
   st.on(suivre); if (!st.saved()) { const p = S.profil(); if (p.metier) s().metier = p.metier; if (p.eff) s().eff = p.eff; if (p.s) Object.assign(s(), p.s); } metier(); periode(); if (!s().date) s().date = K.today(); if (st.saved()) dernier = [(s().ent || {}).siret, (s().ent || {}).idcc].join();
   const zone = $('#questions'), pret = $('#pret');
-  const W = K.wizard({ el: $('#wizard'), store: st, steps: ETAPES, finishLabel: 'Voir mon pack', onFinish: () => livrer(true), onStep: (i, e) => { const on = $('#wizard .k-steps .on'), n = $('#wizard .k-steps'); if (on) n.scrollTo({ left: on.offsetLeft - n.offsetLeft - 60, behavior: K.calm ? 'auto' : 'smooth' }); if (vue === 'a4') { const ix = (pv.doc || {}).index || {}, c = (CIBLE[e.id] || []).find(x => ix[x] != null); pv.goto(c ? ix[c] : 0); } } });
-  /* un double clic sur « Continuer » ne doit pas sauter une étape (le kit garde les champs de l'étape précédente pendant la transition) */
-  let clic = 0; $('#wizard').addEventListener('submit', e => { const n = Date.now(); if (n - clic < 450) { e.preventDefault(); e.stopPropagation(); return; } clic = n; }, true);
+  const W = K.wizard({ el: $('#wizard'), store: st, steps: ETAPES, finishLabel: 'Voir mon pack', onFinish: () => livrer(true), onStep: (i, e) => {  if (vue === 'a4') { const ix = (pv.doc || {}).index || {}, c = (CIBLE[e.id] || []).find(x => ix[x] != null); pv.goto(c ? ix[c] : 0); } } });
   pv.draw();
   if (st.saved() && (s().ent || {}).nom) K.toast('Votre saisie a été retrouvée sur cet appareil');
 
