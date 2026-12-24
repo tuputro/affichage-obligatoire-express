@@ -40,7 +40,7 @@
       txt('ent.adresse', 'Adresse du lieu de travail', '', { maxlength: 90 }), txt('ent.cp', 'Code postal', '', { half: true, maxlength: 5, validate: v => /^\d{5}$/.test(v) ? '' : 'Le code postal compte 5 chiffres.' }), txt('ent.ville', 'Ville', '', { half: true, maxlength: 50 }),
       txt('ent.dirigeant', 'Qui signe les affiches ?', 'L’employeur ou la personne à qui il a délégué cette tâche.', { maxlength: 60 }),
       { k: 'metier', t: 'cards', label: 'Votre activité', req: true, opts: R.METIERS.map(m => ({ v: m.v, label: m.label, icon: svg(ICO[m.v]) })) }] },
-    { id: 'eff', title: 'Votre effectif', short: 'Effectif', intro: 'Comptez les CDI à temps plein pour un ; les CDD et les temps partiels comptent selon leur temps de présence.', fields: [
+    { id: 'eff', title: 'Votre effectif', short: 'Effectif', intro: 'Un CDI à temps plein compte pour un, un temps partiel au prorata de ses heures, un CDD selon ses mois de présence.', fields: [
       { k: 'eff', t: 'cards', label: 'Combien de salariés ?', req: true, opts: R.EFFECTIFS },
       { k: 'e50', t: 'info', when: x => x.eff === 'x4', body: () => 'À partir de 50 salariés, d’autres obligations s’ajoutent (index de l’égalité, règlement intérieur, commissions). Le pack couvre les affiches communes et vous signale le reste.' },
       { k: 'cse.etat', t: 'cards', label: 'Où en est votre comité social et économique (CSE) ?', req: true, when: seuil, opts: [{ v: 'elu', label: 'Il est élu' }, { v: 'election', label: 'L’élection est en cours' }, { v: 'carence', label: 'Pas de candidat', desc: 'Un procès-verbal de carence a été établi' }, { v: 'non', label: 'Rien n’a été fait' }] },
@@ -89,11 +89,12 @@
   const CIBLE = { eff: ['cse', 'election', 'carence'], loc: ['incendie', 'tabac'], hor: ['horaires', 'repos'], contacts: ['inspection'], secours: ['secours'], droits: ['convention'] };
 
   /* ---------- montage ---------- */
-  st.on(suivre); if (!st.saved()) { const p = S.profil(); if (p.metier) s().metier = p.metier; if (p.eff) s().eff = p.eff; if (p.s) Object.assign(s(), p.s); } metier(); periode(); if (st.saved()) dernier = [(s().ent || {}).siret, (s().ent || {}).idcc].join();
+  st.on(suivre); if (!st.saved()) { const p = S.profil(); if (p.metier) s().metier = p.metier; if (p.eff) s().eff = p.eff; if (p.s) Object.assign(s(), p.s); } metier(); periode(); if (!s().date) s().date = K.today(); if (st.saved()) dernier = [(s().ent || {}).siret, (s().ent || {}).idcc].join();
   const zone = $('#questions'), pret = $('#pret');
   const W = K.wizard({ el: $('#wizard'), store: st, steps: ETAPES, finishLabel: 'Voir mon pack', onFinish: () => livrer(true), onStep: (i, e) => { const on = $('#wizard .k-steps .on'), n = $('#wizard .k-steps'); if (on) n.scrollTo({ left: on.offsetLeft - n.offsetLeft - 60, behavior: K.calm ? 'auto' : 'smooth' }); if (vue === 'a4') { const ix = (pv.doc || {}).index || {}, c = (CIBLE[e.id] || []).find(x => ix[x] != null); pv.goto(c ? ix[c] : 0); } } });
   /* un double clic sur « Continuer » ne doit pas sauter une étape (le kit garde les champs de l'étape précédente pendant la transition) */
   let clic = 0; $('#wizard').addEventListener('submit', e => { const n = Date.now(); if (n - clic < 450) { e.preventDefault(); e.stopPropagation(); return; } clic = n; }, true);
+  pv.draw();
   if (st.saved() && (s().ent || {}).nom) K.toast('Votre saisie a été retrouvée sur cet appareil');
 
   /* ---------- livraison ---------- */
@@ -116,7 +117,7 @@
   $('#b-exemple').addEventListener('click', async () => { if ((s().ent || {}).nom && !(await K.confirm('Remplacer votre saisie ?', h('p', 'L’exemple « Brasserie du Vieux Lavoir » prendra la place de vos réponses. Enregistrez-les d’abord si vous voulez les garder.'), 'Charger l’exemple'))) return; st.replace(Object.assign(R.exemple(), { _m: 'resto' })); if (!pret.hidden) revenir(); W.go(0); K.toast('Exemple chargé'); });
   $('#b-sauver').addEventListener('click', sauver);
   $('#b-ouvrir').addEventListener('click', () => $('#f-ouvrir').click()); $('#f-ouvrir').addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { await st.importFile(f); if (!pret.hidden) revenir(); W.go(0); K.toast('Sauvegarde ouverte'); } catch (x) { K.toast(x instanceof SyntaxError ? 'Ce fichier n’est pas une sauvegarde de ce service.' : x.message, 'bad'); } e.target.value = ''; });
-  $('#b-effacer').addEventListener('click', async () => { if (await K.confirm('Tout effacer ?', h('p', 'Vos réponses seront supprimées de cet appareil. Un achat déjà fait n’est pas perdu.'), 'Effacer')) { st.reset(); K.ls.del('aoe:profil'); dernier = ''; periode(); if (!pret.hidden) revenir(); W.go(0); K.toast('Réponses effacées'); } });
+  $('#b-effacer').addEventListener('click', async () => { if (await K.confirm('Tout effacer ?', h('p', 'Vos réponses seront supprimées de cet appareil. Un achat déjà fait n’est pas perdu.'), 'Effacer')) { st.reset(); K.ls.del('aoe:profil'); dernier = ''; periode(); s().date = K.today(); pv.draw(); if (!pret.hidden) revenir(); W.go(0); K.toast('Réponses effacées'); } });
   const pas = $('#pastille'); $('#wizard .k-foot').insertBefore(pas, $('#wizard .k-foot').lastChild); pas.addEventListener('click', () => { const z = $('.apercu'); z.scrollIntoView({ behavior: K.calm ? 'auto' : 'smooth' }); });
   K.returning().then(j => { if (j) livrer(true); });
   window.CREER = { st, W, livrer, pv };
