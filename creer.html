@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créer mes affiches obligatoires : questionnaire et aperçu</title>
+<meta name="description" content="Répondez au questionnaire et voyez vos affiches obligatoires se remplir en direct. Aperçu gratuit, sans compte : vos réponses restent sur votre appareil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b5d3b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Affichage Obligatoire Express">
+<meta property="og:title" content="Créer mes affiches obligatoires : questionnaire et aperçu">
+<meta property="og:description" content="Répondez au questionnaire et voyez vos affiches obligatoires se remplir en direct. Aperçu gratuit, sans compte : vos réponses restent sur votre appareil.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="punaise" viewBox="0 0 26 26"><ellipse cx="13" cy="13" rx="11.5" ry="11.5" fill="#a5130d"/><circle cx="12.4" cy="12" r="10.6" fill="#d61f17"/><circle cx="12" cy="11" r="6.4" fill="#ef4a40"/><path d="M8.2 8.6a5 5 0 0 1 4.6-2.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/></symbol></defs></svg>
+<header class="tete" data-header><div class="cadre tete-in"><a class="marque" href="index.html"><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M3 6h28v34H3z" fill="#0b5d3b"/><path d="M8 17h18v4H8zM8 24h18v4H8zM8 31h11v4H8z" fill="#fff"/><circle cx="17" cy="7" r="6" fill="#d61f17"/><circle cx="15.6" cy="5.6" r="1.8" fill="#fff" opacity=".8"/></svg><span>Affichage Obligatoire<br>Express</span></a>
+<button class="burger" type="button" data-menu aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menu</button>
+<nav class="nav" id="nav" data-nav aria-label="Menu principal"><a href="exemple.html">Exemple</a><a href="outils.html">Outils gratuits</a><a href="guides.html">Guides</a><a href="index.html#prix">Prix</a><a href="aide.html">Aide</a><a class="k-btn" href="creer.html">Créer mes affiches</a></nav></div></header>
+<main id="contenu">
+<div class="cadre"><div class="atelier-haut"><h1>Créer mes affiches</h1><button class="lienbtn" type="button" id="b-exemple">Remplir avec un exemple</button><button class="lienbtn" type="button" id="b-sauver">Enregistrer ma saisie</button><button class="lienbtn" type="button" id="b-ouvrir">Ouvrir une sauvegarde</button><button class="lienbtn" type="button" id="b-effacer">Tout effacer</button><input type="file" id="f-ouvrir" accept=".json,application/json" hidden aria-label="Fichier de sauvegarde"></div>
+<div class="atelier"><div><div id="questions"><div id="wizard"><p>Le questionnaire a besoin de JavaScript, car tout se calcule dans votre navigateur : rien ne part sur un serveur. Activez JavaScript, ou regardez <a href="exemple.html">l’exemple complet</a> et la <a href="guide-liste-affichages-obligatoires.html">liste des affichages obligatoires</a>.</p></div></div><section class="pret" id="pret" style="padding:0" hidden aria-label="Votre pack"></section></div>
+<aside class="apercu" aria-label="Aperçu des documents"><p class="bilan" id="bilan" role="status">Vos affiches apparaissent ici.</p><div class="onglets" id="onglets" role="tablist" aria-label="Fichiers du pack"><button type="button" role="tab" data-v="a4" aria-selected="true" aria-controls="apercu-doc">Affiches A4</button><button type="button" role="tab" data-v="a3" aria-selected="false" tabindex="-1" aria-controls="apercu-doc">Panneau A3</button><button type="button" role="tab" data-v="mail" aria-selected="false" tabindex="-1" aria-controls="apercu-doc">E-mail</button><button type="button" role="tab" data-v="reg" aria-selected="false" tabindex="-1" aria-controls="apercu-doc">Registre</button></div><div id="apercu-doc" role="tabpanel" aria-label="Page affichée"></div></aside></div>
+<button class="k-btn pastille" type="button" id="pastille">Voir mes affiches (<span id="pastille-n">0</span>)</button></div>
+</main>
+<footer class="pied"><div class="cadre"><div class="pied-in"><div><a class="marque" href="index.html"><svg viewBox="0 0 34 42" aria-hidden="true"><path d="M3 6h28v34H3z" fill="#0b5d3b"/><path d="M8 17h18v4H8zM8 24h18v4H8zM8 31h11v4H8z" fill="#fff"/><circle cx="17" cy="7" r="6" fill="#d61f17"/><circle cx="15.6" cy="5.6" r="1.8" fill="#fff" opacity=".8"/></svg><span>Affichage Obligatoire<br>Express</span></a><p>Les affiches de l’employeur, remplies avec vos informations, prêtes à imprimer.</p></div>
+<div><h2>Le service</h2><ul><li><a href="creer.html">Créer mes affiches</a></li><li><a href="exemple.html">Voir un exemple complet</a></li><li><a href="index.html#prix">Prix</a></li><li><a href="retrouver.html">Retrouver mon pack</a></li><li><a href="aide.html">Aide et questions</a></li></ul></div>
+<div><h2>Gratuit</h2><ul><li><a href="quels-affichages.html">Quels affichages chez moi ?</a></li><li><a href="affiches-perimees.html">Mes affiches sont-elles périmées ?</a></li><li><a href="affiche-secours.html">Affiche des numéros d’urgence</a></li><li><a href="affiche-interdiction-fumer.html">Affiche interdiction de fumer</a></li><li><a href="guides.html">Tous les guides</a></li></ul></div>
+<div><h2>Informations</h2><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="cgv.html">Conditions de vente</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div></div>
+<small>Service privé d’aide à la rédaction, sans lien avec l’administration. Il ne remplace pas un conseil juridique : l’employeur relit, complète et signe. Règles et textes vérifiés le 24 décembre 2026.</small></div></footer>
+<script src="config.js"></script>
+<script src="kit/pdf.js"></script>
+<script src="kit/kit.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/glyphes.js"></script>
+<script src="assets/lois.js"></script>
+<script src="assets/conventions.js"></script>
+<script src="assets/annuaire.js"></script>
+<script src="assets/tabac.js"></script>
+<script src="assets/regles.js"></script>
+<script src="assets/affiches.js"></script>
+<script src="assets/fiches.js"></script>
+<script src="assets/documents.js"></script>
+<script src="assets/creer.js"></script>
+</body>
+</html>
