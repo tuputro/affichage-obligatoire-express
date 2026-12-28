@@ -34,7 +34,7 @@ function brut(p) {
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="kit/kit.css">
+<script src="kit/avant.js"></script><link rel="stylesheet" href="kit/kit.css">
 <link rel="stylesheet" href="assets/site.css">${ld}
 </head>
 <body${p.classe ? ` class="${p.classe}"` : ''}${p.prive ? ' data-prive' : ''}>
